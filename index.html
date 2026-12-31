@@ -101,14 +101,14 @@ h1{font-size:clamp(2.35rem,5.3vw,4.5rem)}h1 span{display:block}
 .destaque img{width:100%;height:100%;object-fit:cover;object-position:left}
 .destaque div{padding:clamp(24px,3.4vw,44px);align-self:center}
 .destaque h3{font-size:1.8rem}
-.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .grade li{background:#000;border-radius:24px;overflow:hidden}
 .grade svg{width:100%;aspect-ratio:16/10;background:#241a12}
 .grade div{padding:24px}
 #projetos p{color:var(--suave);margin:10px 0 14px}
 #projetos small{display:block;color:var(--creme);font-size:.95rem;font-weight:500}
 .destaque+.destaque{margin-top:0}.destaque .btn{margin-top:24px}
-@media(max-width:980px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.destaque{grid-template-columns:1fr}}
+@media(max-width:980px){.destaque{grid-template-columns:1fr}}
 @media(max-width:620px){.grade{grid-template-columns:1fr}}
 </style>
 <section id="projetos"><div class="c">
@@ -125,13 +125,15 @@ h1{font-size:clamp(2.35rem,5.3vw,4.5rem)}h1 span{display:block}
     <img src="img/caipiraplay.webp" width="1280" height="734" alt="Página inicial do Caipira Play" loading="lazy">
     <div><h3>Caipira Play</h3><p>Player de vídeo para celular, TV e computador, com perfis, guia de programação e painel de gestão na web.</p><small>Kotlin, Swift, Tizen, PHP e MySQL</small><a class="btn" href="https://caipiratv.shop/">Acessar o site</a></div>
   </article>
+  <article class="destaque">
+    <img src="img/boing.webp" width="766" height="430" alt="Arte do jogo BOING! no Roblox" loading="lazy">
+    <div><h3>BOING!</h3><p>Jogo em que você é lançado e quica para ir mais longe que os outros, juntando moedas e mascotes.</p><small>Roblox</small><a class="btn" href="https://www.roblox.com/games/71173097550432/BOING">Jogar no Roblox</a></div>
+  </article>
   <ul class="grade">
     <li><svg viewBox="0 0 320 200" aria-hidden="true"><path d="M0 150h320M0 62h320M84 0v200M236 0v200" stroke="#3d2d20" stroke-width="13"/><path d="M84 176v-26h152V62h48" fill="none" stroke="#ff8a24" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="84" cy="176" r="10" fill="#ffe3c4"/><path d="M284 66c-15-18-19-25-19-33a19 19 0 0138 0c0 8-4 15-19 33z" fill="#ffe3c4"/><circle cx="284" cy="33" r="7" fill="#241a12"/></svg>
       <div><h3>Rendeu</h3><p>Aplicativo para motoristas: lê as ofertas de corrida, acompanha a rota e resume os ganhos do dia.</p><small>Swift no iPhone, Kotlin no Android</small></div></li>
     <li><svg viewBox="0 0 320 200" aria-hidden="true"><rect x="106" y="18" width="108" height="200" rx="17" fill="#000" stroke="#ffe3c4" stroke-width="4"/><circle cx="160" cy="78" r="33" fill="#ffe3c4"/><circle cx="160" cy="78" r="21" fill="#ff8a24"/><path d="M124 130h72M124 146h46" stroke="#5a4838" stroke-width="6" stroke-linecap="round"/><rect x="124" y="162" width="72" height="22" rx="11" fill="#ff8a24"/><path d="M66 50v24a9 9 0 0018 0V50M75 50v98M248 50c-13 8-13 38 0 44v54" fill="none" stroke="#ffe3c4" stroke-width="5" stroke-linecap="round"/></svg>
       <div><h3>Sabor Local</h3><p>Aplicativo de pedidos para restaurante, com cadastro verificado, endereço de entrega e bot no Telegram.</p><small>Flutter, FlutterFlow e Supabase</small></div></li>
-    <li><svg viewBox="0 0 320 200" aria-hidden="true"><path d="M0 172h320v28H0z" fill="#ff8a24"/><path d="M34 168C62 20 122 20 150 168c18-88 62-88 82 0 12-50 34-50 46-14" fill="none" stroke="#ffe3c4" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/><rect x="258" y="106" width="42" height="42" rx="7" fill="#ffe3c4" transform="rotate(14 279 127)"/><circle cx="92" cy="106" r="9" fill="#ff8a24"/><circle cx="191" cy="140" r="9" fill="#ff8a24"/></svg>
-      <div><h3>BOING!</h3><p>Jogo em que você é lançado e quica para ir mais longe que os outros, juntando moedas e mascotes.</p><small>Roblox</small></div></li>
   </ul>
 </div></section>
 

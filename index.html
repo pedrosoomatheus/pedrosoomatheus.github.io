@@ -79,7 +79,7 @@ h1{font-size:clamp(2.35rem,5.3vw,4.5rem)}h1 span{display:block}
 @media(max-width:820px){#inicio{flex-direction:column;align-items:stretch;min-height:0}.avatar{position:relative;right:auto;width:150vw;margin-left:-25vw;margin-top:12px}.fala{padding:26px 0 48px}}
 </style>
 <section id="inicio">
-  <div class="avatar"><img src="img/avatar.webp?v=2" width="1280" height="720" alt="Avatar 3D do Matheus, de óculos, blazer preto e camisa azul" draggable="false"><canvas id="avatar" width="800" height="720" aria-hidden="true"></canvas></div>
+  <div class="avatar"><img src="img/avatar.webp?v=3" width="1280" height="720" alt="Avatar 3D do Matheus, de óculos, blazer preto e camisa azul" draggable="false"><canvas id="avatar" width="800" height="720" aria-hidden="true"></canvas></div>
   <div class="c fala">
     <p>Olá, sou o Matheus</p>
     <h1><span>Desenvolvedor</span> <span>full stack</span></h1>
@@ -254,7 +254,7 @@ let alvo = CENTRO, pos = CENTRO, vel = 0, antes = 0, rodando = false, toque = nu
 
 async function carregar(i) {
   const img = new Image();
-  img.src = `giro/${String(i + 1).padStart(3, '0')}.webp?v=2`;
+  img.src = `giro/${String(i + 1).padStart(3, '0')}.webp?v=3`;
   await img.decode();
   quadros[i] = await createImageBitmap(img); // já decodificado: não trava no giro
 }

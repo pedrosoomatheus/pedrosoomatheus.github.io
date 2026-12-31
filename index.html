@@ -244,62 +244,115 @@ const vista = new IntersectionObserver(es => es.forEach(e => {
 document.querySelectorAll('main section').forEach(s => vista.observe(s));
 
 /* ====== Avatar que segue o mouse ====== */
-const RAPIDEZ = 8;                       // maior = segue mais rápido
-const VMAX = 95;                         // teto de velocidade: sem ele o giro pula quadros
-const ESPERA = 4000;                     // mouse parado por este tempo (ms): volta a olhar para a frente
-const PASSO = innerWidth < 800 ? 2 : 1;  // no celular usa metade dos quadros
-// quanto a cabeça já girou em cada quadro do vídeo, para a velocidade ficar uniforme
-const ARCO = [0.0,0.1,0.88,1.78,2.98,3.69,4.52,5.37,6.29,7.28,8.46,9.65,10.95,12.3,13.78,15.32,16.93,18.57,20.32,22.02,23.77,25.48,27.25,28.92,30.52,32.05,33.54,34.85,36.07,37.12,38.09,38.98,39.83,40.65,41.55,42.39,43.22,44.05,44.95,45.8,46.64,47.47,48.35,49.19,50.03,50.87,51.74,52.59,53.43,54.25,55.14,55.98,56.82,57.63,58.51,59.37,60.21,61.05,62.01,62.9,63.75,64.61,65.5,66.4,67.27,68.12,69.01,69.83,70.7,71.51,72.34,73.17,73.98,74.73,75.56,76.33,77.09,77.82,78.55,79.25,80.61,81.9,83.06,84.17,85.2,86.17,87.04,87.82,88.82,89.57,90.48,91.21,92.0], FRENTE = 33;
-const usados = ARCO.map((_, i) => i).filter(i => (i - FRENTE) % PASSO === 0);
-const onde = usados.map(i => ARCO[i]), FIM = onde.length - 1, CENTRO = ARCO[FRENTE];
-const cv = $('#avatar'), cx = cv.getContext('2d');
-const quadros = [];
-let alvo = CENTRO, pos = CENTRO, vel = 0, antes = 0, rodando = false, toque = null, olhos = null, piscando = 0, volta = 0;
+const RAPIDEZ = 9;      // maior = segue mais rápido
+const VMAX = 100;       // teto de velocidade do giro
+const ESPERA = 4000;    // mouse parado por este tempo (ms): volta a olhar para a frente
+// quanto a cabeça já girou em cada imagem; a do meio (FRENTE) olha para a câmera
+const ARCO = [0.0,1.92,4.51,6.68,9.17,12.0,15.15,18.55,21.99,25.48,28.74,31.76,34.29,36.31,38.87,41.45,44.03,46.57,49.09,51.66,54.21,56.73,59.27,61.12,63.73,66.34,68.92,71.4,73.79,76.04,78.15,80.12,82.4,84.39,86.4,88.33,90.22], FRENTE = 14;
+const FIM = ARCO.length - 1, CENTRO = ARCO[FRENTE];
+const cv = $('#avatar');
+let alvo = CENTRO, macio = CENTRO, pos = CENTRO, vel = 0, antes = 0, rodando = false, toque = null, piscando = 0, volta = 0, tela = null;
 
 async function abrir(src) {
   const img = new Image(); img.src = src; await img.decode();
-  return createImageBitmap(img); // já decodificado: não trava no giro
+  return createImageBitmap(img, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+}
+/* Placa de vídeo: entre duas imagens, cada ponto desliza pelo caminho gravado em movimento.webp */
+function telaGPU() {
+  const g = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, failIfMajorPerformanceCaveat: !window.FORCAR_GPU });
+  if (!g) return null;
+  const P = g.createProgram();
+  [[g.VERTEX_SHADER, 'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0.,1.);}'],
+   [g.FRAGMENT_SHADER, `precision highp float;varying vec2 u;uniform sampler2D A,B,M;uniform float f;uniform vec4 R;uniform vec2 T;
+    void main(){vec2 d=vec2(0.);
+      if(f>0.){vec2 c=clamp(u,vec2(.005,.00556),vec2(.995,.99444));d=(texture2D(M,(T+c)/vec2(8.,5.)).rg*255.-128.)/16./vec2(800.,720.);}
+      vec3 a=texture2D(A,R.xy+(u-f*d)*R.zw).rgb;
+      gl_FragColor=vec4(f>0.?mix(a,texture2D(B,u+(1.-f)*d).rgb,f):a,1.);}`]
+  ].forEach(([tipo, fonte]) => { const s = g.createShader(tipo); g.shaderSource(s, fonte); g.compileShader(s); g.attachShader(P, s); });
+  g.linkProgram(P);
+  if (!g.getProgramParameter(P, g.LINK_STATUS)) return null;
+  g.useProgram(P);
+  g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+  g.bufferData(g.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), g.STATIC_DRAW);
+  const lugar = g.getAttribLocation(P, 'p'); g.enableVertexAttribArray(lugar); g.vertexAttribPointer(lugar, 2, g.FLOAT, false, 0, 0);
+  const U = n => g.getUniformLocation(P, n), uf = U('f'), uR = U('R'), uT = U('T');
+  g.uniform1i(U('A'), 0); g.uniform1i(U('B'), 1); g.uniform1i(U('M'), 2);
+  const tex = {};
+  const usar = (n, k) => { g.activeTexture(g.TEXTURE0 + n); g.bindTexture(g.TEXTURE_2D, tex[k]); };
+  cv.addEventListener('webglcontextlost', () => { cv.style.opacity = 0; }); // fica a imagem parada, que está atrás
+  return {
+    guardar(k, img) {
+      tex[k] = g.createTexture(); usar(k === 'mov' ? 2 : 0, k);
+      g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE);
+      g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, img);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
+      if (img.close) img.close();
+    },
+    quadro(a, f) {
+      g.viewport(0, 0, 800, 720); usar(0, a); usar(1, Math.min(a + 1, FIM)); usar(2, 'mov');
+      g.uniform1f(uf, f); g.uniform4f(uR, 0, 0, 1, 1); g.uniform2f(uT, a % 8, Math.floor(a / 8));
+      g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+    },
+    olhos(n) {
+      g.viewport(300, 720 - 216 - 60, 200, 60); usar(0, 'olhos');
+      g.uniform1f(uf, 0); g.uniform4f(uR, 0, n / 8, 1, 1 / 8); g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+    }
+  };
+}
+/* Reserva para aparelho sem placa de vídeo: mostra a imagem mais próxima, sem misturar */
+function telaSimples() {
+  const c = cv.getContext('2d'), im = {};
+  return {
+    guardar(k, img) { im[k] = img; },
+    quadro(a, f) { c.drawImage(im[f > .5 ? a + 1 : a], 0, 0); },
+    olhos(n) { c.drawImage(im.olhos, 0, n * 60, 200, 60, 300, 216, 200, 60); }
+  };
 }
 function desenhar() {
-  // mistura os dois quadros vizinhos, para não andar aos pulinhos
-  let a = 0; while (a < FIM - 1 && onde[a + 1] <= pos) a++;
-  const f = (pos - onde[a]) / (onde[a + 1] - onde[a]);
-  cx.globalAlpha = 1; cx.drawImage(quadros[f > .99 ? a + 1 : a], 0, 0);
-  if (f > .01 && f <= .99) { cx.globalAlpha = f; cx.drawImage(quadros[a + 1], 0, 0); cx.globalAlpha = 1; }
+  let a = 0; while (a < FIM - 1 && ARCO[a + 1] <= pos) a++;
+  const f = (pos - ARCO[a]) / (ARCO[a + 1] - ARCO[a]);
+  if (f > .999) tela.quadro(a + 1, 0); else tela.quadro(a, f < .001 ? 0 : f);
 }
 function loop(t) {
-  const dt = Math.min((t - antes) / 1000, .04); antes = t;
-  // mola criticamente amortecida: arranca e para macio, sem passar do ponto
-  const e = Math.exp(-RAPIDEZ * dt), d = pos - alvo, k = (vel + RAPIDEZ * d) * dt;
+  const dt = Math.max(.001, Math.min((t - antes) / 1000, .05)); antes = t;
+  macio += (alvo - macio) * (1 - Math.exp(-16 * dt)); // tira o tranco da arrancada e do mouse
+  if (Math.abs(alvo - macio) < .01) macio = alvo;
+  // mola criticamente amortecida: para macio, sem passar do ponto
+  const e = Math.exp(-RAPIDEZ * dt), d = pos - macio, k = (vel + RAPIDEZ * d) * dt;
   const lim = (v, m) => Math.max(-m, Math.min(m, v));
-  pos = Math.max(onde[0], Math.min(onde[FIM], pos + lim(alvo + (d + k) * e - pos, VMAX * dt)));
+  pos = Math.max(0, Math.min(ARCO[FIM], pos + lim(macio + (d + k) * e - pos, VMAX * dt)));
   vel = lim((vel - RAPIDEZ * k) * e, VMAX);
-  if (Math.abs(alvo - pos) < .02 && Math.abs(vel) < .1) { pos = alvo; vel = 0; rodando = false; }
+  if (macio === alvo && Math.abs(alvo - pos) < .02 && Math.abs(vel) < .1) { pos = alvo; vel = 0; rodando = false; }
   desenhar();
   if (rodando) requestAnimationFrame(loop);
 }
 function mirar(v) { // -1 esquerda, 0 frente, 1 direita
   v = Math.max(-1, Math.min(1, v));
-  const p = v < 0 ? CENTRO + v * (CENTRO - onde[0]) : CENTRO + v * (onde[FIM] - CENTRO);
-  alvo = onde.reduce((m, x) => Math.abs(x - p) < Math.abs(m - p) ? x : m); // para sempre em um quadro inteiro
+  alvo = v < 0 ? CENTRO + v * CENTRO : CENTRO + v * (ARCO[FIM] - CENTRO);
   if (!rodando && alvo !== pos) { rodando = true; piscando++; requestAnimationFrame(t => { antes = t - 16; loop(t); }); }
 }
 function piscar() { // só quando está parado, olhando para a frente
   setTimeout(piscar, 3000 + Math.random() * 4000);
   if (rodando || pos !== CENTRO || document.hidden) return;
   const vez = ++piscando, ordem = [1, 2, 3, 4, 4, 3, 2, 1]; let i = 0;
-  const quadro = () => {
+  const passo = () => requestAnimationFrame(() => {
     if (vez !== piscando) return; // começou a girar no meio da piscada
     desenhar();
-    if (i < ordem.length) { cx.drawImage(olhos, 0, ordem[i++] * 60, 200, 60, 300, 216, 200, 60); setTimeout(quadro, 38); }
-  };
-  quadro();
+    if (i < ordem.length) { tela.olhos(ordem[i++]); setTimeout(passo, 30); }
+  });
+  passo();
 }
 async function iniciar() {
-  const fila = usados.map((q, i) => [q, i]);
-  olhos = await abrir('img/piscada.webp?v=4');
-  await Promise.all(Array.from({ length: 8 }, async () => { while (fila.length) { const [q, i] = fila.shift(); quadros[i] = await abrir(`giro/${String(q + 1).padStart(3, '0')}.webp?v=4`); } }));
-  desenhar();
+  const v = '?v=5', fila = ARCO.map((_, i) => [i, `giro/${String(i + 1).padStart(3, '0')}.webp`]);
+  fila.push(['mov', 'giro/movimento.webp'], ['olhos', 'img/piscada.webp']);
+  const imagens = [];
+  await Promise.all(Array.from({ length: 6 }, async () => { while (fila.length) { const [k, src] = fila.shift(); imagens.push([k, await abrir(src + v)]); } }));
+  cv.style.opacity = 0;
+  tela = telaGPU() || telaSimples();
+  for (const [k, img] of imagens) { tela.guardar(k, img); await new Promise(r => setTimeout(r)); }
+  for (let i = 0; i < FIM; i++) tela.quadro(i, .5); // passa todas uma vez pela placa, para não engasgar no primeiro giro
+  desenhar(); cv.style.opacity = 1;
   addEventListener('pointermove', e => {
     if (e.pointerType === 'touch') { if (toque !== null) mirar((e.clientX - toque) / (innerWidth * .42)); return; }
     const r = cv.getBoundingClientRect(), m = r.left + r.width / 2, d = e.clientX - m;

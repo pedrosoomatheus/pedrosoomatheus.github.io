@@ -73,9 +73,10 @@ header .btn{min-height:44px;padding:0 20px}
 .fala{position:relative;z-index:1;pointer-events:none}.fala a{pointer-events:auto}
 .fala>p:first-child{color:var(--creme);font-weight:600;font-size:1.15rem;margin-bottom:14px}
 h1{font-size:clamp(2.35rem,5.3vw,4.5rem)}h1 span{display:block}
-.fala .txt{color:var(--suave);font-size:1.15rem;max-width:33ch;margin:22px 0 30px}
+.fala .txt{color:var(--suave);font-size:1.15rem;max-width:33ch;margin:22px 0 18px}
+.busca{display:inline-block;border:1px solid var(--laranja);border-radius:14px;padding:10px 16px;margin-bottom:28px;font-weight:600;color:var(--creme);background:rgb(0 0 0/.55)}
 .acoes{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
-.acoes a:last-child{padding:12px 0;font-weight:600;text-underline-offset:5px}
+.acoes a:not(.btn){padding:12px 0;font-weight:600;text-underline-offset:5px}
 @media(max-width:820px){#inicio{flex-direction:column;align-items:stretch;min-height:0}.avatar{position:relative;right:auto;width:150vw;margin-left:-25vw;margin-top:12px}.fala{padding:26px 0 48px}}
 </style>
 <section id="inicio">
@@ -84,7 +85,8 @@ h1{font-size:clamp(2.35rem,5.3vw,4.5rem)}h1 span{display:block}
     <p>Olá, sou o Matheus</p>
     <h1><span>Desenvolvedor</span> <span>full stack</span></h1>
     <p class="txt">Crio aplicativos, sites e bots que resolvem o dia a dia de quem vende, atende e entrega.</p>
-    <div class="acoes"><a class="btn" href="#projetos">Ver projetos</a><a href="https://github.com/pedrosoomatheus">GitHub</a></div>
+    <p class="busca">Busco estágio em TI e aceito projetos sob medida.</p>
+    <div class="acoes"><a class="btn" href="#projetos">Ver projetos</a><a href="https://www.linkedin.com/in/matheus-martins-pedroso-rocha-415181347/">LinkedIn</a><a href="https://github.com/pedrosoomatheus">GitHub</a></div>
   </div>
 </section>
 
@@ -127,6 +129,9 @@ h1{font-size:clamp(2.35rem,5.3vw,4.5rem)}h1 span{display:block}
 #projetos p{color:var(--suave);margin:8px 0 12px;font-size:1rem}
 #projetos small{display:block;color:var(--creme);font-size:.92rem;font-weight:500;margin-bottom:18px}
 .grade .btn{margin-top:auto;min-height:44px;padding:0 20px;font-size:.95rem}
+.grade li[data-p]{cursor:pointer;transition:transform .2s}.grade li[data-p]:hover{transform:translateY(-4px)}
+.par{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:auto}.grade .par .btn{margin:0}
+.mais{background:none;border:0;padding:0;min-height:44px;color:#fff;font:600 .95rem Archivo,sans-serif;text-decoration:underline;text-underline-offset:5px;cursor:pointer}.obra .mais{margin-top:auto;padding-top:14px}
 @media(max-width:980px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.grade{grid-template-columns:1fr}}
 .obra{margin-top:72px}.obra h3{font-size:1.8rem}.obra .grade{margin-top:28px}
@@ -140,27 +145,27 @@ h1{font-size:clamp(2.35rem,5.3vw,4.5rem)}h1 span{display:block}
 <section id="projetos"><div class="c">
   <h2>Projetos que saíram do papel</h2>
   <ul class="grade">
-    <li><img src="img/shoponlinebr.webp" width="1112" height="638" alt="Página inicial do Shop Online BR" loading="lazy">
-    <div><h3>Shop Online BR</h3><p>Plataforma para qualquer negócio criar a própria loja virtual: modelos prontos por segmento, construtor visual, estoque e pedidos pelo WhatsApp.</p><small>Plataforma web, painel administrativo e WhatsApp</small><a class="btn" href="https://shoponlinebr.com.br">Acessar o site</a></div></li>
-    <li><img src="img/caipirafinancas.webp" width="1280" height="734" alt="Página inicial do Caipira Finanças" loading="lazy">
-    <div><h3>Caipira Finanças</h3><p>Bot de controle financeiro no WhatsApp: você manda o gasto por texto, foto da nota ou PDF, e ele organiza tudo e responde o saldo.</p><small>Bot de WhatsApp com leitura automática</small><a class="btn" href="https://sites.google.com/view/caipirafinancas/full-page-embed">Conhecer o bot</a></div></li>
-    <li><img src="img/caipiraplay.webp" width="1280" height="734" alt="Página inicial do Caipira Play" loading="lazy">
-    <div><h3>Caipira Play</h3><p>Player de vídeo para celular, TV e computador, com perfis, guia de programação e painel de gestão na web.</p><small>Kotlin, Swift, Tizen, PHP e MySQL</small><a class="btn" href="https://caipiratv.shop/">Acessar o site</a></div></li>
-    <li><img src="img/boing.webp" width="766" height="430" alt="Arte do jogo BOING! no Roblox" loading="lazy">
-    <div><h3>BOING!</h3><p>Jogo em que você é lançado e quica para ir mais longe que os outros, juntando moedas e mascotes.</p><small>Roblox</small><a class="btn" href="https://www.roblox.com/games/71173097550432/BOING">Jogar no Roblox</a></div></li>
-    <li><img src="img/rendeu.webp" width="1280" height="734" alt="Página inicial do Rendeu" loading="lazy">
-      <div><h3>Rendeu</h3><p>Aplicativo para motoristas: lê as ofertas de corrida, acompanha a rota e resume os ganhos do dia.</p><small>Swift no iPhone, Kotlin no Android</small><a class="btn" href="https://sites.google.com/view/rendeu">Conhecer o app</a></div></li>
-    <li><img src="img/saborlocal.webp" width="1280" height="734" alt="Página inicial do Sabor Local" loading="lazy">
-      <div><h3>Sabor Local</h3><p>Aplicativo de pedidos para restaurante, com cadastro verificado, endereço de entrega e bot no Telegram.</p><small>Flutter, FlutterFlow e Supabase</small><a class="btn" href="https://sites.google.com/view/saborlocal-app">Conhecer o app</a></div></li>
+    <li data-p="shop"><img src="img/shoponlinebr.webp" width="1112" height="638" alt="Página inicial do Shop Online BR" loading="lazy">
+    <div><h3>Shop Online BR</h3><p>Plataforma para qualquer negócio criar a própria loja virtual: modelos prontos por segmento, construtor visual, estoque e pedidos pelo WhatsApp.</p><small>Plataforma web, painel administrativo e WhatsApp</small><span class="par"><a class="btn" href="https://shoponlinebr.com.br">Acessar o site</a><button class="mais" type="button" aria-label="Ver detalhes: Shop Online BR">Ver detalhes</button></span></div></li>
+    <li data-p="financas"><img src="img/caipirafinancas.webp" width="1280" height="734" alt="Página inicial do Caipira Finanças" loading="lazy">
+    <div><h3>Caipira Finanças</h3><p>Bot de controle financeiro no WhatsApp: você manda o gasto por texto, foto da nota ou PDF, e ele organiza tudo e responde o saldo.</p><small>Bot de WhatsApp com leitura automática</small><span class="par"><a class="btn" href="https://sites.google.com/view/caipirafinancas/full-page-embed">Conhecer o bot</a><button class="mais" type="button" aria-label="Ver detalhes: Caipira Finanças">Ver detalhes</button></span></div></li>
+    <li data-p="play"><img src="img/caipiraplay.webp" width="1280" height="734" alt="Página inicial do Caipira Play" loading="lazy">
+    <div><h3>Caipira Play</h3><p>Player de vídeo para celular, TV e computador, com perfis, guia de programação e painel de gestão na web.</p><small>Kotlin, Swift, Tizen, PHP e MySQL</small><span class="par"><a class="btn" href="https://caipiratv.shop/">Acessar o site</a><button class="mais" type="button" aria-label="Ver detalhes: Caipira Play">Ver detalhes</button></span></div></li>
+    <li data-p="boing"><img src="img/boing.webp" width="766" height="430" alt="Arte do jogo BOING! no Roblox" loading="lazy">
+    <div><h3>BOING!</h3><p>Jogo em que você é lançado e quica para ir mais longe que os outros, juntando moedas e mascotes.</p><small>Roblox</small><span class="par"><a class="btn" href="https://www.roblox.com/games/71173097550432/BOING">Jogar no Roblox</a><button class="mais" type="button" aria-label="Ver detalhes: BOING!">Ver detalhes</button></span></div></li>
+    <li data-p="rendeu"><img src="img/rendeu.webp" width="1280" height="734" alt="Página inicial do Rendeu" loading="lazy">
+      <div><h3>Rendeu</h3><p>Aplicativo para motoristas: lê as ofertas de corrida, acompanha a rota e resume os ganhos do dia.</p><small>Swift no iPhone, Kotlin no Android</small><span class="par"><a class="btn" href="https://sites.google.com/view/rendeu">Conhecer o app</a><button class="mais" type="button" aria-label="Ver detalhes: Rendeu">Ver detalhes</button></span></div></li>
+    <li data-p="sabor"><img src="img/saborlocal.webp" width="1280" height="734" alt="Página inicial do Sabor Local" loading="lazy">
+      <div><h3>Sabor Local</h3><p>Aplicativo de pedidos para restaurante, com cadastro verificado, endereço de entrega e bot no Telegram.</p><small>Flutter, FlutterFlow e Supabase</small><span class="par"><a class="btn" href="https://sites.google.com/view/saborlocal-app">Conhecer o app</a><button class="mais" type="button" aria-label="Ver detalhes: Sabor Local">Ver detalhes</button></span></div></li>
   </ul>
   <div class="obra"><h3>Em desenvolvimento</h3><p>O que estou construindo agora. As telas são prévias e ainda podem mudar.</p>
   <ul class="grade">
-    <li><img src="img/dev-contabilidade.webp" width="1000" height="573" alt="Prévia do painel de contabilidade, com dados de exemplo" loading="lazy">
-      <div><h4>Contabilidade simplificada</h4><p>Sistema para MEI e pequena empresa cuidar das próprias contas: faturamento, impostos, vencimentos e notas, com orientação passo a passo e assistente de IA.</p><small>PHP, MySQL e inteligência artificial</small></div></li>
-    <li><img src="img/dev-automacao.webp" width="1000" height="563" alt="Prévia da página da automação para Instagram" loading="lazy">
-      <div><h4>Automação para Instagram</h4><p>A IA lê os posts e as métricas, mostra o que funciona e atende os clientes no Direct.</p><small>Sistema web, IA e API oficial da Meta</small></div></li>
-    <li><img src="img/dev-nutri.webp" width="1000" height="573" alt="Prévia do Nutri AI, com dados de exemplo" loading="lazy">
-      <div><h4>Nutri AI</h4><p>O paciente escreve o que comeu e vê calorias e nutrientes. A nutricionista acompanha e envia orientações com ajuda da IA.</p><small>Next.js, PostgreSQL e Groq</small></div></li>
+    <li data-p="contabilidade"><img src="img/dev-contabilidade.webp" width="1000" height="573" alt="Prévia do painel de contabilidade, com dados de exemplo" loading="lazy">
+      <div><h4>Contabilidade simplificada</h4><p>Sistema para MEI e pequena empresa cuidar das próprias contas: faturamento, impostos, vencimentos e notas, com orientação passo a passo e assistente de IA.</p><small>PHP, MySQL e inteligência artificial</small><button class="mais" type="button" aria-label="Ver detalhes: Contabilidade simplificada">Ver detalhes</button></div></li>
+    <li data-p="automacao"><img src="img/dev-automacao.webp" width="1000" height="563" alt="Prévia da página da automação para Instagram" loading="lazy">
+      <div><h4>Automação para Instagram</h4><p>A IA lê os posts e as métricas, mostra o que funciona e atende os clientes no Direct.</p><small>Sistema web, IA e API oficial da Meta</small><button class="mais" type="button" aria-label="Ver detalhes: Automação para Instagram">Ver detalhes</button></div></li>
+    <li data-p="nutri"><img src="img/dev-nutri.webp" width="1000" height="573" alt="Prévia do Nutri AI, com dados de exemplo" loading="lazy">
+      <div><h4>Nutri AI</h4><p>O paciente escreve o que comeu e vê calorias e nutrientes. A nutricionista acompanha e envia orientações com ajuda da IA.</p><small>Next.js, PostgreSQL e Groq</small><button class="mais" type="button" aria-label="Ver detalhes: Nutri AI">Ver detalhes</button></div></li>
   </ul></div>
 </div></section>
 
@@ -221,7 +226,23 @@ h1{font-size:clamp(2.35rem,5.3vw,4.5rem)}h1 span{display:block}
 footer{background:#000;color:var(--suave);padding:26px 0}footer .c{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
 <section id="contato"><div class="c"><h2>Vamos tirar sua ideia do papel?</h2><div id="links"></div></div></section>
-<footer><div class="c"><span>© 2026 Matheus</span><a href="#inicio">Voltar ao topo</a></div></footer>
+<footer><div class="c"><span>© 2027 Matheus</span><a href="#inicio">Voltar ao topo</a></div></footer>
+
+<style>
+#pop{width:min(1080px,100% - 32px);max-width:none;max-height:min(92dvh,860px);padding:0;border:1px solid #4a3a2c;border-radius:24px;background:var(--plano);color:#fff;overflow:auto;overscroll-behavior:contain}
+#pop::backdrop{background:rgb(0 0 0/.8)}#pop[open]{animation:sobe .25s ease-out}@keyframes sobe{from{opacity:0;transform:translateY(18px)}}
+.topo{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:16px;padding:14px 16px 14px 28px;background:var(--plano)}.topo h2{font-size:clamp(1.5rem,3.4vw,2.2rem);margin-right:auto}
+#fecha{flex:none;width:48px;height:48px;border:1px solid #5a4838;border-radius:50%;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}#fecha:hover{background:#fff;color:#000}
+.miolo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding:8px 28px 28px}
+#foto{width:100%;height:auto;aspect-ratio:1280/734;object-fit:cover;object-position:top;border-radius:16px;background:#000}
+#minis{display:flex;gap:10px;margin-top:10px}#minis button{width:92px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:none;cursor:pointer;opacity:.6}#minis button[aria-pressed=true]{border-color:var(--laranja);opacity:1}#minis img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}
+#pop p{color:#ddd3ca;font-size:1.05rem}#pop h3{font-size:1.1rem;margin:22px 0 8px}#pop .lista li{color:#ddd3ca;padding-left:20px;position:relative;margin-bottom:7px}#pop .lista li::before{content:"";position:absolute;left:0;top:.66em;width:9px;height:3px;background:var(--laranja)}
+#tec{display:flex;flex-wrap:wrap;gap:8px}#tec li{border:1px solid #5a4838;border-radius:99px;padding:4px 13px;font-size:.95rem;color:var(--creme)}
+#ir{margin-top:26px}#ir[hidden]{display:none}
+@media(max-width:820px){#pop{width:100%;max-height:100dvh;height:100dvh;margin:0;border:0;border-radius:0}.topo{padding-left:20px}.miolo{grid-template-columns:1fr;gap:20px;padding:4px 20px 32px}}
+</style>
+<dialog id="pop" aria-labelledby="pt"><div class="topo"><h2 id="pt"></h2><button id="fecha" type="button" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+<div class="miolo"><div><img id="foto" alt=""><div id="minis"></div></div><div><p id="pq"></p><h3>O que ele faz</h3><ul class="lista" id="faz"></ul><h3>Como foi feito</h3><p id="como"></p><h3>Tecnologias</h3><ul id="tec"></ul><a class="btn" id="ir" hidden></a></div></div></dialog>
 
 <script>
 {
@@ -229,7 +250,7 @@ footer{background:#000;color:var(--suave);padding:26px 0}footer .c{display:flex;
 const CONTATO = {
   whatsapp: '5514998900437',   // só números, com 55 e DDD. Ex.: '5511999999999'
   email: 'asti.pedroso@gmail.com',
-  linkedin: '',   // endereço completo do perfil
+  linkedin: 'https://www.linkedin.com/in/matheus-martins-pedroso-rocha-415181347/',   // endereço completo do perfil
   github: 'pedrosoomatheus',
   instagram: 'oficinadocaipira'
 };
@@ -252,6 +273,39 @@ $('#pausa').onclick = e => {
   e.currentTarget.setAttribute('aria-label', (p ? 'Continuar' : 'Pausar') + ' lista de tecnologias');
 };
 
+/* ====== Popup dos projetos: para mudar um texto, edite aqui ====== */
+const PROJETOS = {
+  shop: {"n": "Shop Online BR", "f": ["shoponlinebr", "shoponlinebr-2", "shoponlinebr-3"], "q": "Para o pequeno negócio que quer vender pela internet sem depender de um programador para cada mudança.", "z": ["Nove modelos de loja prontos, um para cada tipo de negócio", "Construtor visual: a pessoa monta a vitrine arrastando blocos", "Estoque e vendas do balcão e da internet no mesmo lugar", "Pedidos pelo WhatsApp"], "c": "Projeto próprio. A plataforma tem um painel de administração e uma loja separada para cada cliente.", "t": ["Plataforma web", "Painel administrativo", "WhatsApp"], "u": ["https://shoponlinebr.com.br", "Acessar o site"]},
+  financas: {"n": "Caipira Finanças", "f": ["caipirafinancas", "caipirafinancas-2"], "q": "Para quem quer controlar os gastos, mas não tem paciência para planilha nem para mais um aplicativo.", "z": ["Registra o gasto por mensagem, foto da nota ou PDF", "Escolhe a categoria sozinho", "Responde perguntas como “qual meu saldo este mês?”", "Acompanha assinaturas e gastos fixos"], "c": "Projeto próprio. Cada número de WhatsApp tem seus dados separados dos outros.", "t": ["Bot de WhatsApp", "Leitura de foto e PDF"], "u": ["https://sites.google.com/view/caipirafinancas/full-page-embed", "Conhecer o bot"]},
+  play: {"n": "Caipira Play", "f": ["caipiraplay", "caipiraplay-2"], "q": "Um player de vídeo em português, pensado para usar com o controle remoto da TV.", "z": ["Funciona em celular, TV, TV Box, computador e navegador", "Tem perfis para cada pessoa da casa", "Continua em um aparelho de onde parou no outro", "Mostra o guia de programação"], "c": "Projeto próprio, com uma versão para cada aparelho e um painel de gestão na web. O aplicativo não vem com conteúdo: reproduz o que o usuário adiciona.", "t": ["Kotlin", "Swift", "Tizen", "Electron", "PHP", "MySQL"], "u": ["https://caipiratv.shop/", "Acessar o site"]},
+  boing: {"n": "BOING!", "f": ["boing"], "q": "Um jogo rápido para disputar com os amigos quem vai mais longe.", "z": ["O jogador é lançado, pula e quica nos cogumelos", "Junta moedas para aumentar a força", "Choca ovos e coleciona mascotes", "Tem disputa 1x1 e ranking dos 10 melhores"], "c": "Projeto próprio, publicado no Roblox para maiores de 16 anos.", "t": ["Roblox"], "u": ["https://www.roblox.com/games/71173097550432/BOING", "Jogar no Roblox"]},
+  rendeu: {"n": "Rendeu", "f": ["rendeu", "rendeu-2"], "q": "Para o motorista de aplicativo saber se a corrida vale a pena e quanto sobrou no fim do dia.", "z": ["Lê a oferta de corrida", "Acompanha a rota", "Registra os pagamentos", "Resume os ganhos do dia"], "c": "Feito em dupla com o Victor e ainda em evolução. São duas versões nativas, uma para iPhone e outra para Android.", "t": ["Swift", "Kotlin", "GitHub Actions"], "u": ["https://sites.google.com/view/rendeu", "Conhecer o app"]},
+  sabor: {"n": "Sabor Local", "f": ["saborlocal", "saborlocal-2"], "q": "Para o restaurante do bairro receber pedidos direto do cliente, pelo aplicativo ou pelo Telegram.", "z": ["Confirma o cadastro com um código por e-mail", "Guarda o endereço de entrega", "Recebe pedidos também por um bot no Telegram", "Reúne clientes, produtos e pedidos em um só lugar"], "c": "Projeto da faculdade, feito com a equipe TI Rangers. Está em testes na Google Play.", "t": ["Flutter", "FlutterFlow", "Supabase", "Telegram"], "u": ["https://sites.google.com/view/saborlocal-app", "Conhecer o app"]},
+  contabilidade: {"n": "Contabilidade simplificada", "f": ["dev-contabilidade"], "q": "Para MEI e pequena empresa cuidar das próprias contas sem se perder nos termos técnicos.", "z": ["Mostra faturamento, despesas e resultado", "Avisa sobre impostos, vencimentos e limite anual", "Organiza notas e comprovantes", "Responde dúvidas com um assistente de IA"], "c": "Projeto próprio, em desenvolvimento. A tela é ilustrativa e usa dados de exemplo.", "t": ["PHP", "MySQL", "Inteligência artificial"]},
+  automacao: {"n": "Automação para Instagram", "f": ["dev-automacao"], "q": "Para quem vende pelo Instagram e não consegue responder todo mundo na hora.", "z": ["Lê os posts e as métricas da conta", "Mostra que tipo de conteúdo funciona melhor", "Atende os clientes no Direct"], "c": "Projeto próprio, em desenvolvimento, com conexão pela API oficial da Meta.", "t": ["Sistema web", "Inteligência artificial", "API da Meta"]},
+  nutri: {"n": "Nutri AI", "f": ["dev-nutri"], "q": "Aproxima paciente e nutricionista entre uma consulta e outra.", "z": ["O paciente escreve o que comeu e vê calorias e nutrientes", "A nutricionista acompanha as refeições", "A IA ajuda a escrever a orientação, e a nutricionista revisa antes de enviar"], "c": "Projeto próprio, em desenvolvimento. A tela usa uma paciente inventada.", "t": ["Next.js", "PostgreSQL", "Groq"]}
+};
+// n nome, f imagens, q para quem é, z o que faz, c como foi feito, t tecnologias, u link e texto do botão
+const pop = $('#pop'), itens = a => a.map(x => `<li>${x}</li>`).join('');
+function foto(p, i) {
+  $('#foto').src = `img/${p.f[i]}.webp`; $('#foto').alt = `Tela ${i + 1} de ${p.f.length} do projeto ${p.n}`;
+  [...$('#minis').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+}
+function abrirProjeto(id) {
+  const p = PROJETOS[id];
+  $('#pt').textContent = p.n; $('#pq').textContent = p.q; $('#como').textContent = p.c;
+  $('#faz').innerHTML = itens(p.z); $('#tec').innerHTML = itens(p.t);
+  $('#minis').innerHTML = p.f.length > 1 ? p.f.map((f, i) => `<button type="button" aria-label="Ver tela ${i + 1}"><img src="img/${f}.webp" alt=""></button>`).join('') : '';
+  [...$('#minis').children].forEach((b, i) => b.onclick = () => foto(p, i));
+  foto(p, 0);
+  $('#ir').hidden = !p.u; if (p.u) { $('#ir').href = p.u[0]; $('#ir').textContent = p.u[1]; }
+  pop.showModal(); pop.scrollTop = 0; document.documentElement.style.overflow = 'hidden';
+}
+document.querySelectorAll('[data-p]').forEach(li => li.onclick = e => { if (!e.target.closest('a')) abrirProjeto(li.dataset.p); });
+$('#fecha').onclick = () => pop.close();
+pop.onclick = e => { if (e.target === pop) pop.close(); }; // clique fora fecha
+pop.onclose = () => document.documentElement.style.overflow = '';
+
 const menu = [...document.querySelectorAll('nav a')];
 const vista = new IntersectionObserver(es => es.forEach(e => {
   const a = menu.find(m => m.hash === '#' + e.target.id);
@@ -270,7 +324,7 @@ const cv = $('#avatar');
 let alvo = CENTRO, macio = CENTRO, pos = CENTRO, vel = 0, antes = 0, rodando = false, toque = null, piscando = 0, volta = 0, tela = null;
 
 async function abrir(src) {
-  const img = new Image(); img.src = src; await img.decode();
+  const img = await (await fetch(src)).blob();
   return createImageBitmap(img, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
 }
 /* Placa de vídeo: entre duas imagens, cada ponto desliza pelo caminho gravado em movimento.webp */
